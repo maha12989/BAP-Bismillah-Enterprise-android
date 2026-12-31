@@ -2,7 +2,7 @@ package com.bap.app;
 import android.app.*;import android.os.*;import android.webkit.*;import android.content.*;import android.net.Uri;
 public class Main extends Activity{
 // Put your website address here to load the live site. Empty = use the file inside the app.
-static final String SITE="";
+static final String SITE="https://maha12989.github.io/BAP-Bismillah-Enterprise/";
 WebView w;String data;ValueCallback<Uri[]> pick;
 protected void onCreate(Bundle b){super.onCreate(b);w=new WebView(this);setContentView(w);w.getSettings().setJavaScriptEnabled(true);w.getSettings().setDomStorageEnabled(true);
 w.addJavascriptInterface(this,"Android");w.setWebChromeClient(new WebChromeClient(){public boolean onShowFileChooser(WebView v,ValueCallback<Uri[]> c,FileChooserParams p){if(pick!=null)pick.onReceiveValue(null);pick=c;Intent i=new Intent(Intent.ACTION_GET_CONTENT);i.addCategory(Intent.CATEGORY_OPENABLE);i.setType("*/*");startActivityForResult(i,2);return true;}});
